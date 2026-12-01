@@ -11,6 +11,8 @@ Each stage is scored against a reference that the pipeline did not produce:
 | Non-productive-time (NPT) flag | The operator's own Non-Prod marks |
 | Agent answers | 52 engineering questions, graded by the engineer |
 
+**Interactive results:** https://hamedsahebi.github.io/forge-drilling-llm/ (well 78B-32 rebuilt from its reports, pipeline diagram, accuracy charts, and every labelled report with each extracted value boxed on the page).
+
 All models run locally through [Ollama](https://ollama.com) on a laptop with an 8 GB GPU: `qwen3:8b` for text and `qwen2.5vl:7b` for figures. No data leaves the machine.
 
 > Archived in Zenodo: https://doi.org/10.5281/zenodo.24584372. The paper describing this work is under review; please cite it (see `CITATION.cff`) once published.
@@ -42,7 +44,8 @@ data/processed/sensor/  chart channels from the Pason 10 s sensor file of well 7
 data/labels/          hand labels by the drilling engineer
 data/questions/       the 52 agent questions with gold answers, hand grades and grading notes
 outputs/              database, CSV export, chart, NPT and trust evaluations, agent runs and scores
-docs/                 pipeline map, grading rules, activity labelling rules
+docs/                 results website (GitHub Pages), pipeline map, grading rules, activity labelling rules
+portfolio/            scripts that build the website data into docs/
 ```
 
 ## Reproducing the results
@@ -61,6 +64,9 @@ python score_labels.py                   # field accuracy against the hand label
 python eval_charts.py                    # chart readings against the sensor records
 python eval_npt.py                       # NPT flag against the operator's marks
 python grade_questions.py && python score_ci.py   # agent scores and bootstrap intervals
+cd ..
+python portfolio/build_charts.py --out docs        # website chart data (committed files only)
+python portfolio/build_report_view.py --out docs   # website report pages (needs the PDFs)
 ```
 
 All extracted outputs are already in the repository, so the scoring scripts can be run without re-running the models. Model output depends on the Ollama version; runs used temperature 0 and a fixed seed.

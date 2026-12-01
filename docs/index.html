@@ -1,0 +1,522 @@
+<title>Well from Paper</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* dark by default (near-black ground, light ink), light via the mode button; report pages stay white like paper
+   VOICE work: a technical results page, read like the graphics desk of a financial paper
+   IDEA the well rebuilt from its paperwork: depth-vs-time, rig time, accuracy, then the page itself to inspect
+   PICTURE drilling curve (depth down, time across) of the sensor with the depths read from the PDFs dotted on it
+   COLOUR white, ink #121212, slate #2e6f8e leading the marks, red #e3120b tab and errors, pale #e3ecf0 panels
+   TYPE Source Serif 4 600 + Inter
+   LAYOUT title + figures row, depth chart full width, then two-up chart rows, then a height-capped page viewer beside its field sheet; phone stacks */
+:root{color-scheme:dark;--bg:light-dark(#ffffff,#0b0f12);--ink:light-dark(#121212,#e9eef0);--mute:light-dark(#555b61,#a2adb3);--rule:light-dark(#d5dde1,#2b353c);--panel:light-dark(#e3ecf0,#161d22);--lead:light-dark(#2e6f8e,#6fb3d4);--red:light-dark(#e3120b,#ff5a4f);--ok:light-dark(#2e6f8e,#6fb3d4);--bad:light-dark(#e3120b,#ff5a4f);--miss:light-dark(#d98c00,#f2b24c);--extra:light-dark(#8a8f98,#8a949b);--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#b5bcc2,#56636a)}
+:root[data-theme]{color-scheme:dark}
+:root.light{color-scheme:light}
+.mode{margin-left:auto;font:14px Inter,sans-serif;padding:8px 12px;min-height:40px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:20px;cursor:pointer}
+.mode:hover{border-color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Source Serif 4",Georgia,serif;font-weight:600;letter-spacing:-.02em}
+h3{font-size:16px;margin:0 0 2px;font-weight:600}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{padding-block:28px 22px;border-bottom:1px solid var(--ink)}
+.tab{display:inline-block;width:44px;height:6px;background:var(--red);margin-bottom:14px}
+.top .in{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.brand{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--mute);margin-bottom:22px}
+.brand b{color:var(--ink);font-weight:600}
+.brand svg{color:var(--ink)}
+h1{font-size:clamp(36px,5.2vw,64px);line-height:1.02;margin:0 0 14px;max-width:14em}
+.deck{font-size:clamp(18px,1.6vw,21px);line-height:1.4;color:var(--ink)!important;margin:0 0 12px!important}
+.top p{margin:0;color:var(--mute);max-width:64ch}
+.top a{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;border-top:1px solid var(--rule);padding-top:16px;margin-top:22px}
+.rig{width:100%;max-width:360px;justify-self:end;color:var(--ink);height:auto}
+.rig .st1{fill:color-mix(in srgb,var(--lead) 14%,var(--bg))}
+.rig .st2{fill:color-mix(in srgb,var(--lead) 24%,var(--bg))}
+.rig .st3{fill:color-mix(in srgb,var(--lead) 34%,var(--bg))}
+.rig .ink{fill:var(--ink)}
+.rig .lead{fill:var(--lead)}
+.rig .win{fill:var(--bg)}
+.rig .redf{fill:var(--red)}
+.rig .dots circle{fill:var(--ink);stroke:var(--bg);stroke-width:2}
+.rig .dots circle.redf{fill:var(--red)}
+.rig text{font:13px Inter,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.kpi .num{font-size:clamp(28px,3vw,38px);line-height:1;white-space:nowrap}
+.kpi div:last-child{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.35}
+section{padding-block:30px 6px}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.1;margin:0 0 4px}
+.lede{color:var(--mute);margin:0 0 18px;max-width:75ch}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px}
+.c12{grid-column:span 12}.c7{grid-column:span 7}.c5{grid-column:span 5}.c6{grid-column:span 6}
+.card{border-top:1px solid var(--ink);padding-top:10px}
+.card .sub{font-size:14px;color:var(--mute);margin:0 0 8px}
+.fig{position:relative;height:320px}
+.fig.tall{height:360px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Inter,sans-serif;fill:var(--mute)}
+svg .lab{fill:var(--ink);font-weight:500;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.grid line.g{stroke:var(--rule)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute);margin:0 0 6px}
+.leg span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.leg .ln::before{height:2px;vertical-align:3px;width:16px}
+.leg .dt::before{border-radius:50%;width:9px;height:9px}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:6px 9px;border-radius:4px;z-index:9;max-width:260px}
+.hb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.hb .t{height:12px;position:relative}
+.hb .t i{position:absolute;left:0;top:0;bottom:0;background:var(--c,var(--lead));border-radius:0 4px 4px 0}
+.hb b{font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.hb span:first-child{overflow-wrap:anywhere}
+.pick{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:14px}
+select{font:16px Inter,sans-serif;padding:8px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);max-width:100%}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--lead)}
+.ptabs{display:flex;gap:4px}
+.ptabs button{font:14px Inter,sans-serif;padding:8px 12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+.ptabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.insp{display:grid;grid-template-columns:minmax(0,58fr) minmax(0,42fr);gap:24px;align-items:start}
+.viewer{position:relative;height:min(78vh,860px);background:var(--panel);overflow:auto;padding:10px;border-radius:4px}
+.pg{margin:0 auto}
+.zoom{display:flex;gap:4px}
+.zoom button{font:15px Inter,sans-serif;min-width:40px;padding:7px 10px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer}
+.pg{position:relative;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.pg img{width:100%;height:100%;display:block}
+.bx{position:absolute;border:1.5px solid var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);cursor:pointer}
+.bx.desc{border-style:dashed;background:transparent;opacity:.5}
+.bx.on{box-shadow:0 0 0 3px var(--c);z-index:2}
+.bx.dim{opacity:.15}
+.sheet{height:min(78vh,860px);overflow:auto;border:1px solid var(--rule);border-radius:4px}
+.sh{padding:12px 14px;background:var(--panel)}
+.sh b{font-size:18px}
+.sh p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.bar{display:flex;height:8px;margin-top:10px;gap:2px}
+.bar i{display:block;background:var(--c);border-radius:2px}
+.sec{padding:10px 14px 2px}
+.sec h3{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.sec h3 small{font-weight:400;font-size:13px;color:var(--mute)}
+.f{display:grid;grid-template-columns:9px minmax(0,8.5em) minmax(0,1fr);gap:4px 10px;align-items:baseline;padding:4px 6px;border-radius:3px;font-size:14px;cursor:pointer}
+.f:hover,.f.on{background:var(--panel)}
+.f .d{width:9px;height:9px;border-radius:50%;background:var(--c);align-self:center}
+.f .k{color:var(--mute);overflow-wrap:anywhere}
+.f .v{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.f .v s{color:var(--bad)}
+.f .v em{font-style:normal;color:var(--mute);font-size:13px}
+.row{border-top:1px solid var(--rule);padding:5px 0}
+.row .rd{font-size:13px;color:var(--mute);padding:2px 6px 3px;line-height:1.4}
+.row.x .rd::after{content:" (row not in label)"}
+.row.a .rd::after{content:"Row in label, missed by model";color:var(--miss)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.arch{margin:0}
+.archwrap{overflow-x:auto}
+.arch svg{display:block;width:100%;min-width:900px;height:auto;color:var(--ink)}
+.arch svg text{font:14px Inter,sans-serif;fill:var(--mute)}
+.arch svg text.b{fill:var(--ink);font-weight:600;font-size:15px}
+.arch svg text.h{fill:var(--ink);font-weight:500}
+.arch svg .s text{font-size:13px}
+.arch .code rect{fill:var(--bg);stroke:var(--mute);stroke-width:1.2}
+.arch .model rect{fill:color-mix(in srgb,var(--lead) 22%,var(--bg));stroke:var(--lead);stroke-width:1.5}
+.arch .bound{fill:var(--panel);fill-opacity:.45;stroke:var(--ink);stroke-dasharray:6 5}
+.arch .ar path{fill:none;stroke:currentColor;stroke-width:1.4}
+.arch .red{fill:none;stroke:var(--red);stroke-width:1.6}
+.arch .redf{fill:var(--red)}
+.arch figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:22px;border-top:1px solid var(--ink);padding-top:14px}
+.facts p{margin:4px 0 0;font-size:15px;color:var(--mute)}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.facts{grid-template-columns:minmax(0,1fr)}}
+footer{padding-block:28px 40px;margin-top:30px;border-top:1px solid var(--rule);font-size:14px;color:var(--mute)}
+footer a{color:var(--ink)}
+@media(max-width:900px){.top .in,.insp{grid-template-columns:minmax(0,1fr)}.kpis{border-left:0;padding-left:0}.rig{justify-self:center;max-width:280px;grid-row:1}.c7,.c5,.c6{grid-column:span 12}.viewer{height:62vh}.sheet{height:auto;max-height:70vh}}
+@media(max-width:520px){.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hb{grid-template-columns:minmax(0,8em) minmax(0,1fr) 3.2em}}
+</style>
+
+<div id="tip" hidden></div>
+
+<header class="band top"><div class="wrap">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path d="M11 29L15 4h2l4 25M12.4 20h7.2M13.5 13h5M12 25l7.5-5M13 20l5.5-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><rect x="13" y="2" width="6" height="3" fill="var(--red)"/><path d="M6 29h20" stroke="currentColor" stroke-width="2.4"/></svg>
+    <span><b>Well from Paper</b> · Hamed Sahebi</span>
+    <button type="button" class="mode" id="mode" aria-pressed="false">Light mode</button>
+  </div>
+  <div class="in">
+    <div>
+      <h1>The well was in the paperwork all along</h1>
+      <p class="deck">A model small enough to run on a laptop read 35 daily drilling reports and rebuilt the well from them: depth, rig time, casing, mud and bits.</p>
+      <p>Utah FORGE geothermal well 78B-32 (public data, CC BY 4.0). Reports read by <b>qwen3:8b</b>, drilling charts by <b>qwen2.5vl:7b</b>, both running locally, then checked against the rig's sensor record and engineers' hand labels. None of the reports shown was used to tune the prompts.</p>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <svg class="rig" viewBox="0 0 320 380" role="img" aria-label="A drilling rig above a wellbore, with depth marks along the hole and dots for the depths read from the daily reports">
+      <rect x="0" y="252" width="320" height="42" class="st1"/><rect x="0" y="294" width="320" height="38" class="st2"/><rect x="0" y="332" width="320" height="48" class="st3"/>
+      <path d="M0 252H320" stroke="currentColor" stroke-width="2"/>
+      <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round">
+        <path d="M118 232L150 40M202 232L170 40"/>
+        <path d="M122 208H198M126 184H194M130 160H190M134 136H186M138 112H182M142 88H178M146 64H174"/>
+        <path d="M122 208L194 184M126 184L190 160M130 160L186 136M134 136L182 112M138 112L178 88M142 88L174 64M198 208L126 184M194 184L130 160M190 160L134 136M186 136L138 112M182 112L142 88M178 88L146 64" stroke-width="1.1" opacity=".7"/>
+        <path d="M100 252V244M220 252V244M112 252L124 244M208 252L196 244" stroke-width="2"/>
+      </g>
+      <rect x="92" y="232" width="136" height="12" class="ink"/>
+      <rect x="144" y="30" width="32" height="12" class="ink"/>
+      <path d="M160 42V100M160 124V232" stroke="currentColor" stroke-width="1.4"/>
+      <rect x="152" y="100" width="16" height="24" rx="3" class="lead"/>
+      <path d="M160 30V6" stroke="currentColor" stroke-width="2"/><path d="M161 6l22 6-22 6z" class="redf"/>
+      <rect x="30" y="206" width="58" height="46" class="lead"/><rect x="38" y="216" width="14" height="10" class="win"/><rect x="58" y="216" width="14" height="10" class="win"/>
+      <path d="M236 246h70M236 240h70M236 234h70" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <path d="M154 252V292M166 252V292" stroke="currentColor" stroke-width="2"/>
+      <path d="M156.5 292V338M163.5 292V338" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M158.5 338V374M161.5 338V374" stroke="currentColor" stroke-width="1.4"/>
+      <g class="ticks" stroke="currentColor" stroke-width="1"><path d="M176 262h8M176 282h8M176 302h8M176 322h8M176 342h8M176 362h8"/></g>
+      <g class="dots"><circle cx="196" cy="262" r="4"/><circle cx="196" cy="282" r="4"/><circle cx="196" cy="302" r="4"/><circle cx="196" cy="342" r="4"/><circle cx="196" cy="362" r="4"/><circle cx="196" cy="322" r="5" class="redf"/></g>
+      <text x="208" y="266">report 1</text><text x="208" y="326">depth ≠ sensor</text><text x="208" y="366">report 35</text>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <h2>How a report is processed</h2>
+  <p class="lede">Everything inside the dashed line runs on one laptop with an 8 GB GPU. Where a report prints a table or a code column, plain code reads it; the language model fills in the rest, and every value is checked before it reaches the database.</p>
+  <div class="leg"><span style="--c:color-mix(in srgb,var(--lead) 35%,var(--bg))">language model step</span><span style="--c:var(--rule)">plain code, no model</span><span class="ln" style="--c:var(--red)">sensor ground truth</span></div>
+  <figure class="arch">
+    <div class="archwrap">
+    <svg viewBox="0 0 1280 470" role="img" aria-label="Pipeline: report PDFs, chart PDFs and sensor logs enter a local machine; PDFs are parsed into layout text, figure crops and vector paths; tables are extracted by qwen3:8b and by word-position readers, figures by qwen2.5vl:7b, chart curves by a vector parser; plausibility ranges and a trust layer check every value, using the sensor log for depth; results go to a SQLite database with source and verdict per value, which a question agent and dashboards use.">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+      <marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="redf"/></marker></defs>
+      <text class="h" x="16" y="48">Your documents</text>
+      <rect x="186" y="26" width="1084" height="436" rx="10" class="bound"/>
+      <text class="h" x="206" y="50">Your machine: Python + Ollama, open-weight models, no cloud calls</text>
+      <g class="code">
+        <rect x="16" y="70" width="150" height="56" rx="6"/><rect x="16" y="150" width="150" height="56" rx="6"/><rect x="16" y="230" width="150" height="56" rx="6"/><rect x="16" y="372" width="150" height="56" rx="6"/>
+        <rect x="206" y="70" width="160" height="216" rx="6"/>
+        <rect x="450" y="132" width="200" height="54" rx="6"/><rect x="450" y="256" width="200" height="54" rx="6"/>
+        <rect x="720" y="62" width="180" height="70" rx="6"/><rect x="720" y="152" width="180" height="150" rx="6"/>
+        <rect x="960" y="70" width="130" height="232" rx="6"/>
+        <rect x="1120" y="202" width="136" height="100" rx="6"/>
+      </g>
+      <g class="model">
+        <rect x="450" y="70" width="200" height="54" rx="6"/><rect x="450" y="194" width="200" height="54" rx="6"/>
+        <rect x="1120" y="70" width="136" height="110" rx="6"/>
+      </g>
+      <g class="t">
+        <text x="28" y="94" class="b">Daily reports</text><text x="28" y="114">PDF forms</text>
+        <text x="28" y="174" class="b">Long reports</text><text x="28" y="194">with figures</text>
+        <text x="28" y="254" class="b">Drilling charts</text><text x="28" y="274">PDF time logs</text>
+        <text x="28" y="396" class="b">Sensor log</text><text x="28" y="416">Pason CSV</text>
+        <text x="218" y="96" class="b">PDF parsing</text><text x="218" y="116">PyMuPDF</text>
+        <text x="218" y="150">layout text with</text><text x="218" y="168">columns kept</text>
+        <text x="218" y="200">figure crops</text><text x="218" y="218">+ captions</text>
+        <text x="218" y="250">chart vector paths</text><text x="218" y="268">+ text layer</text>
+        <text x="462" y="93" class="b">Table extraction</text><text x="462" y="113">qwen3:8b, per table</text>
+        <text x="462" y="155" class="b">Table readers</text><text x="462" y="175">by word position</text>
+        <text x="462" y="217" class="b">Figure reading</text><text x="462" y="237">qwen2.5vl:7b</text>
+        <text x="462" y="279" class="b">Chart curves</text><text x="462" y="299">vector parser</text>
+        <text x="732" y="90" class="b">Plausibility ranges</text><text x="732" y="110">physical limits</text><text x="732" y="126">per field</text>
+        <text x="732" y="178" class="b">Trust layer</text><text x="732" y="200">re-reads printed labels</text><text x="732" y="220">hours sum to 24</text><text x="732" y="240">depth continuity</text><text x="732" y="260">depth vs sensor</text><text x="732" y="284">changes no value</text>
+        <text x="972" y="96" class="b">Database</text><text x="972" y="116">SQLite + CSV</text><text x="972" y="150">each value keeps</text><text x="972" y="168">its source:</text><text x="972" y="186">table, code,</text><text x="972" y="204">column or model</text><text x="972" y="232">and its check</text><text x="972" y="250">verdict</text>
+        <text x="1132" y="94" class="b">Question agent</text><text x="1132" y="114">qwen3:8b</text><text x="1132" y="134">writes and runs</text><text x="1132" y="152">SQL queries</text>
+        <text x="1132" y="226" class="b">Dashboards</text><text x="1132" y="246">depth vs days,</text><text x="1132" y="264">rig time, NPT</text>
+      </g>
+      <g class="ar">
+        <path d="M166 98H204" marker-end="url(#ah)"/><path d="M166 178H204" marker-end="url(#ah)"/><path d="M166 258H204" marker-end="url(#ah)"/>
+        <path d="M366 97H448" marker-end="url(#ah)"/><path d="M366 159H448" marker-end="url(#ah)"/><path d="M366 221H448" marker-end="url(#ah)"/><path d="M366 283H448" marker-end="url(#ah)"/>
+        <path d="M650 97H686M650 159H686M650 221H686M650 283H686M686 97V283"/>
+        <path d="M686 97H718" marker-end="url(#ah)"/><path d="M686 227H718" marker-end="url(#ah)"/>
+        <path d="M900 97H958" marker-end="url(#ah)"/><path d="M900 227H958" marker-end="url(#ah)"/>
+        <path d="M1090 125H1118" marker-end="url(#ah)"/><path d="M1090 252H1118" marker-end="url(#ah)"/>
+      </g>
+      <path d="M166 400H810V304" class="red" marker-end="url(#ahr)"/>
+      <path d="M560 400V312" class="red" marker-end="url(#ahr)"/>
+      <g class="t s">
+        <text x="372" y="91">layout text</text><text x="372" y="215">figure crops</text><text x="372" y="277">vector paths</text>
+        <text x="906" y="91">flags</text><text x="906" y="221">verdicts</text>
+        <text x="822" y="394">hole depth</text><text x="572" y="394">scores chart readers</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption>Model steps are shaded. Every model output is validated against a pydantic schema and retried on error; the trust layer only adds verdicts, it never edits a value.</figcaption>
+  </figure>
+  <div class="facts">
+    <div><h3>Stays on site</h3><p>Open-weight models served by Ollama on a laptop. No cloud API, no data sent out. Prompts contain no numbers or text from the reports being evaluated.</p></div>
+    <div><h3>Code first, model second</h3><p>Printed tables, IADC activity codes and non-productive-time columns are read by code from word positions. The model handles free-form text and layouts the code cannot.</p></div>
+    <div><h3>Every value is traceable</h3><p>Each value carries where it came from and its check verdict, so an engineer can filter to only the values a table or the sensor confirmed.</p></div>
+    <div><h3>Laptop throughput</h3><p>About 2.5 minutes per daily report and 15–60 s per figure, resumable and batchable. Tested on three report formats from three wells.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The well, rebuilt from its paperwork</h2>
+  <p class="lede">Each dot is the depth the model read from one daily report, placed at the time it refers to. The line is the rig's own depth sensor.</p>
+  <div class="grid">
+    <div class="card c12">
+      <h3 id="depthTitle">Reported depth follows the sensor</h3>
+      <div class="leg"><span class="ln" style="--c:var(--lead)">Pason hole depth (sensor)</span><span class="dt" style="--c:var(--ink)">depth read from report</span><span class="dt" style="--c:var(--red)">disagrees with sensor</span></div>
+      <div class="fig tall" id="fDepth"></div>
+    </div>
+    <div class="card c7">
+      <h3>Rig time by day, from the time log</h3>
+      <p class="sub">Hours per daily report, each time-log row classified by activity</p>
+      <div class="leg" id="actLeg"></div>
+      <div class="fig" id="fAct"></div>
+    </div>
+    <div class="card c5">
+      <h3>Where the 35 days went</h3>
+      <p class="sub">Total hours by activity</p>
+      <div id="fActTot"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How often it is right</h2>
+  <p class="lede">Reading printed tables is reliable. Reading values off a plotted curve by eye is not: the deterministic parser of the chart's vector drawing beats the vision model by a wide margin.</p>
+  <div class="grid">
+    <div class="card c6">
+      <h3>Chart reading error against the sensor</h3>
+      <p class="sub">Share of readings by absolute error, % of the track's full scale, same chart points</p>
+      <div class="leg"><span style="--c:var(--lead)">Vector parser</span><span style="--c:var(--miss)">Vision model</span></div>
+      <div class="fig" id="fHist"></div>
+    </div>
+    <div class="card c6">
+      <h3>Hardest fields in the daily reports</h3>
+      <p class="sub">Share of hand-labelled fields correct, 21 reports, the 12 lowest of 40 fields</p>
+      <div id="fFields"></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Inspect a report</h2>
+  <p class="lede">Every value the model extracted is boxed on the original page and coloured by the engineer's verdict. Click a field to find it; click a box to find its field.</p>
+  <div class="pick">
+    <select id="rep" aria-label="Report"></select>
+    <div class="ptabs" id="ptabs"></div>
+    <div class="zoom"><button type="button" id="zOut" aria-label="Zoom out">−</button><button type="button" id="zFit">Fit width</button><button type="button" id="zIn" aria-label="Zoom in">+</button></div>
+    <label class="chk"><input type="checkbox" id="errs"> Errors only</label>
+    <div class="leg" style="margin:0"><span style="--c:var(--ok)">matches label</span><span style="--c:var(--bad)">wrong</span><span style="--c:var(--miss)">missed</span><span style="--c:var(--extra)">extra / not scored</span></div>
+  </div>
+  <div class="insp">
+    <div class="viewer" id="viewer"></div>
+    <aside class="sheet" id="sheet"></aside>
+  </div>
+  <p class="note">Boxes are placed after extraction by finding each value in the page text (97% found); the model outputs no coordinates. Activity and NPT are classifications, so they have no box.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">Pipeline: PyMuPDF layout text, one schema-constrained call per table, plausibility ranges, a separate activity classifier, a SQLite database and a tool-using agent. Code and data: <a href="https://github.com/hamedsahebi/forge-drilling-llm">github.com/hamedsahebi/forge-drilling-llm</a>. Report data: Utah FORGE, US DOE Geothermal Data Repository, CC BY 4.0.</div></footer>
+
+<script src="report_data.js"></script>
+<script src="charts_data.js"></script>
+<script>
+{
+const D = window.REPORT_DATA, C = window.CHART_DATA;
+{
+  const btn = document.getElementById("mode"), root = document.documentElement;
+  const set = light => { root.classList.toggle("light", light); btn.textContent = light ? "Dark mode" : "Light mode"; btn.setAttribute("aria-pressed", String(light)); };
+  let saved = null; try { saved = localStorage.getItem("wfp-mode"); } catch (e) {}
+  set(saved === "light");
+  btn.addEventListener("click", () => { const light = !root.classList.contains("light"); set(light); try { localStorage.setItem("wfp-mode", light ? "light" : "dark"); } catch (e) {} });
+}
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => Math.round(n).toLocaleString("en-US");
+const tip = $("#tip");
+const showTip = (e, html) => { tip.innerHTML = html; tip.hidden = false; const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + "px"; tip.style.top = (e.clientY + 14) + "px"; };
+const hideTip = () => { tip.hidden = true; };
+const ticks = (lo, hi, n) => { const step0 = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(step0)), m = [1,2,2.5,5,10].find(k => k * p >= step0) * p, out = []; for (let v = Math.ceil(lo / m) * m; v <= hi + 1e-9; v += m) out.push(+v.toFixed(6)); return out; };
+const observe = (el, draw) => { const ro = new ResizeObserver(() => draw(el.clientWidth, el.clientHeight)); ro.observe(el); };
+
+/* KPIs */
+const T = D.totals, dep = C.depth.reports, depOk = dep.filter(r => r.status === "pass").length;
+const E = C.errors, vp = E["Vector parser"], vm = E["Vision model (qwen2.5vl:7b)"];
+$("#kpis").innerHTML = [
+  [(T.accuracy*100).toFixed(1)+"%", `of ${fmt(T.fields)} hand-checked report fields correct`],
+  [`${depOk} / ${dep.length}`, "daily depths agree with the depth sensor"],
+  [`${vp.within2.toFixed(0)}% vs ${vm.within2.toFixed(0)}%`, "chart readings within 2% of scale: parser vs vision model"]
+].map(([n,l]) => `<div class="kpi"><div class="num">${esc(n)}</div><div>${esc(l)}</div></div>`).join("");
+$("#depthTitle").textContent = `Reported depth follows the sensor on ${depOk} of ${dep.length} days`;
+
+/* Depth vs time: depth increases downwards, as on a drilling curve */
+{
+  const S = C.depth.sensor.map(([t, d]) => [new Date(t).getTime(), d]);
+  const R = dep.map(r => ({...r, x: new Date(r.t).getTime()}));
+  const el = $("#fDepth");
+  observe(el, (W, H) => {
+    const m = {l: 58, r: 16, t: 10, b: 30}, x0 = S[0][0], x1 = S[S.length-1][0];
+    const dMax = Math.max(...S.map(s => s[1]), ...R.map(r => r.md)) * 1.04;
+    const X = t => m.l + (t - x0) / (x1 - x0) * (W - m.l - m.r), Y = d => m.t + d / dMax * (H - m.t - m.b);
+    const yT = ticks(0, dMax, 5), day = 864e5;
+    const xT = []; for (let t = Math.ceil(x0 / (7*day)) * 7*day; t <= x1; t += 7*day) xT.push(t);
+    let s = yT.map(v => `<line class="g" x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${fmt(v)}</text>`).join("");
+    s += `<text x="${m.l-8}" y="${m.t-0}" text-anchor="end" dy="-2">ft</text>`;
+    s += xT.map(t => `<text x="${X(t)}" y="${H-8}" text-anchor="middle">${new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"})}</text>`).join("");
+    s += `<path d="${S.map((p,i) => (i?"L":"M") + X(p[0]).toFixed(1) + "," + Y(p[1]).toFixed(1)).join("")}" fill="none" stroke="var(--lead)" stroke-width="2"/>`;
+    s += R.map((r,i) => `<circle cx="${X(r.x)}" cy="${Y(r.md)}" r="${r.status==="pass"?4.5:6}" fill="${r.status==="pass"?"var(--ink)":"var(--red)"}" stroke="var(--bg)" stroke-width="2"/>`).join("");
+    const bad = R.find(r => r.status !== "pass");
+    if (bad) s += `<line x1="${X(bad.x)+8}" y1="${Y(bad.md)}" x2="${X(bad.x)+40}" y2="${Y(bad.md)}" stroke="var(--red)"/><text class="lab" x="${X(bad.x)+44}" y="${Y(bad.md)+4}">${esc(bad.id)}: report ${fmt(bad.md)} ft, sensor ${fmt(bad.sensor)} ft</text>`;
+    s += `<line id="dx" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)" stroke-dasharray="3 3" visibility="hidden"/><rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${H-m.t-m.b}" fill="transparent" id="dHit"/>`;
+    el.innerHTML = `<svg>${s}</svg>`;
+    const hit = el.querySelector("#dHit"), dx = el.querySelector("#dx");
+    hit.addEventListener("mousemove", e => {
+      const b = el.getBoundingClientRect(), t = x0 + (e.clientX - b.left - m.l) / (W - m.l - m.r) * (x1 - x0);
+      const sp = S.reduce((a, p) => Math.abs(p[0]-t) < Math.abs(a[0]-t) ? p : a);
+      const rp = R.reduce((a, r) => Math.abs(r.x-t) < Math.abs(a.x-t) ? r : a);
+      dx.setAttribute("x1", X(sp[0])); dx.setAttribute("x2", X(sp[0])); dx.setAttribute("visibility", "visible");
+      const near = Math.abs(rp.x - t) < 0.6*day ? `<br>${esc(rp.id)}: report ${fmt(rp.md)} ft, sensor ${fmt(rp.sensor)} ft` : "";
+      showTip(e, `${new Date(sp[0]).toLocaleString("en-GB",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"UTC"})}<br>Sensor hole depth ${fmt(sp[1])} ft${near}`);
+    });
+    hit.addEventListener("mouseleave", () => { dx.setAttribute("visibility", "hidden"); hideTip(); });
+  });
+}
+
+/* Rig time per day, stacked */
+{
+  const A = C.activity, cols = ["--s1","--s2","--s3","--s4","--s5","--s6"];
+  const label = a => a === "other" ? "Other" : (a[0].toUpperCase() + a.slice(1)).replace(/_/g, " ").replace("Rig up down", "Rig up/down").replace("Bop", "BOP");
+  $("#actLeg").innerHTML = A.series.map((a,i) => `<span style="--c:var(${cols[i]})">${esc(label(a))}</span>`).join("");
+  const el = $("#fAct");
+  observe(el, (W, H) => {
+    const m = {l: 34, r: 6, t: 8, b: 26}, n = A.days.length, bw = (W - m.l - m.r) / n;
+    const yMax = Math.max(24, ...A.days.map(d => A.series.reduce((s,a) => s + d[a], 0)));
+    const Y = h => H - m.b - h / yMax * (H - m.t - m.b);
+    let s = [0,6,12,18,24].map(v => `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v}</text>`).join("");
+    A.days.forEach((d, i) => {
+      let acc = 0; const x = m.l + i * bw + 1;
+      A.series.forEach((a, k) => { const h = d[a]; if (!h) return; const y1 = Y(acc), y2 = Y(acc + h); acc += h;
+        s += `<rect x="${x}" y="${y2}" width="${Math.max(1, bw - 2)}" height="${Math.max(0, y1 - y2 - 1.5)}" fill="var(${cols[k]})"/>`; });
+      s += `<rect class="hit" data-i="${i}" x="${m.l + i*bw}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="transparent"/>`;
+      if (i % Math.ceil(n / Math.max(3, Math.floor(W / 90))) === 0) s += `<text x="${x + bw/2}" y="${H-8}" text-anchor="middle">${new Date(d.date+"T00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"})}</text>`;
+    });
+    el.innerHTML = `<svg>${s}</svg>`;
+    el.querySelectorAll(".hit").forEach(r => {
+      r.addEventListener("mousemove", e => { const d = A.days[+r.dataset.i];
+        showTip(e, `<b>${esc(d.date)}</b><br>` + A.series.filter(a => d[a]).map(a => `${esc(label(a))}: ${d[a]} h`).join("<br>")); });
+      r.addEventListener("mouseleave", hideTip);
+    });
+  });
+  const tot = Object.entries(A.totals).sort((a,b) => b[1]-a[1]), mx = tot[0][1];
+  $("#fActTot").innerHTML = tot.map(([a,h]) => { const k = A.series.indexOf(a); const c = k >= 0 ? cols[k] : "--s6";
+    return `<div class="hb"><span>${esc(label(a))}</span><span class="t"><i style="width:${h/mx*100}%;--c:var(${c})"></i></span><b>${fmt(h)} h</b></div>`; }).join("");
+}
+
+/* Error histogram: two series side by side per bin, as share of each method's readings */
+{
+  const el = $("#fHist"), ms = [["Vector parser", "--lead"], ["Vision model (qwen2.5vl:7b)", "--miss"]];
+  observe(el, (W, H) => {
+    const m = {l: 40, r: 8, t: 22, b: 30}, nb = 21, bw = (W - m.l - m.r) / nb;
+    const share = ms.map(([k]) => E[k].bins.map(b => b / E[k].n * 100));
+    const yMax = Math.ceil(Math.max(...share.flat()) / 10) * 10;
+    const Y = v => H - m.b - v / yMax * (H - m.t - m.b);
+    let s = ticks(0, yMax, 4).map(v => `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${v}%</text>`).join("");
+    for (let b = 0; b < nb; b++) {
+      ms.forEach(([k, c], j) => { const v = share[j][b], x = m.l + b*bw + 1 + j*(bw-2)/2;
+        if (v > 0) s += `<rect x="${x}" y="${Y(v)}" width="${Math.max(1,(bw-2)/2 - 1)}" height="${Y(0)-Y(v)}" rx="1.5" fill="var(${c})"/>`; });
+      s += `<rect class="hit" data-b="${b}" x="${m.l+b*bw}" y="${m.t}" width="${bw}" height="${H-m.t-m.b}" fill="transparent"/>`;
+      if (b % (W < 520 ? 5 : 2) === 0 || b === 20) s += `<text x="${m.l + b*bw + bw/2}" y="${H-10}" text-anchor="middle">${b === 20 ? "20+" : b}</text>`;
+    }
+    s += `<text x="${W-m.r}" y="${H+4}" text-anchor="end" dy="0">error, % of full scale</text>`;
+    s += `<text class="lab" x="${m.l + bw*1.3}" y="${Y(share[0][0]) + 14}">parser: median ${vp.median}% (n = ${vp.n})</text>`;
+    s += `<text class="lab" x="${m.l + bw*6}" y="${m.t - 6}">vision model: median ${vm.median}% (n = ${vm.n})</text>`;
+    el.innerHTML = `<svg>${s}</svg>`;
+    el.querySelectorAll(".hit").forEach(r => {
+      r.addEventListener("mousemove", e => { const b = +r.dataset.b, rng = b === 20 ? "20% or more" : `${b}–${b+1}%`;
+        showTip(e, `<b>Error ${rng}</b><br>` + ms.map(([k], j) => `${esc(k)}: ${share[j][b].toFixed(1)}% (${E[k].bins[b]})`).join("<br>")); });
+      r.addEventListener("mouseleave", hideTip);
+    });
+  });
+}
+
+/* Hardest fields */
+{
+  const FN = {"bits.bit_type":"Bit type","header.footage_24h_ft":"Footage in 24 h","header.hole_size_in":"Hole size","operations.activity":"Time-log activity","bits.manufacturer":"Bit make","bits.depth_out_ft":"Bit depth out","header.report_type":"Report type","operations.is_npt":"NPT flag","bits.size_in":"Bit size","bits.serial_number":"Bit serial no.","operations.end_md_ft":"Time-log end depth","header.rig":"Rig name","bits.depth_in_ft":"Bit depth in","bits.wob_klbf":"Bit WOB","bits.rpm":"Bit RPM","bits.rop_ft_hr":"Bit ROP","bits.bit_number":"Bit number","header.md_ft":"Measured depth","header.tvd_ft":"True vertical depth","operations.hours":"Time-log hours","operations.start":"Time-log start","operations.end":"Time-log end","header.report_date":"Report date","header.report_number":"Report number"};
+  const F = C.fields.slice(0, 12);
+  $("#fFields").innerHTML = F.map(f => `<div class="hb" data-tip="${esc(`${f.n} fields: ${f.wrong} wrong, ${f.missed} missed, ${f.extra} extra`)}"><span>${esc(FN[f.field] || f.field.split(".").pop().replace(/_/g," "))}</span><span class="t"><i style="width:${f.acc*100}%"></i></span><b>${(f.acc*100).toFixed(0)}%</b></div>`).join("") +
+    `<p class="note">The other 28 fields score 96–100%. Time-log activity carries most of the wrong values: 38 of 50.</p>`;
+  $("#fFields").addEventListener("mousemove", e => { const r = e.target.closest(".hb"); r ? showTip(e, esc(r.dataset.tip)) : hideTip(); });
+  $("#fFields").addEventListener("mouseleave", hideTip);
+}
+
+/* Report inspector: one page at a time, fitted to the viewer */
+{
+  const COL = {correct:"var(--ok)", wrong:"var(--bad)", missed:"var(--miss)", extra:"var(--extra)"};
+  const NAME = {report_number:"Report no.",report_date:"Date",rig:"Rig",report_type:"Type",md_ft:"MD (ft)",tvd_ft:"TVD (ft)",footage_24h_ft:"Footage 24 h (ft)",hole_size_in:"Hole size (in)",start:"Start",end:"End",hours:"Hours",end_md_ft:"End MD (ft)",activity:"Activity",is_npt:"NPT",section:"Section",od_in:"OD (in)",weight_ppf:"Weight (ppf)",grade:"Grade",shoe_md_ft:"Shoe MD (ft)",depth_ft:"Depth (ft)",density_ppg:"Density (ppg)",funnel_viscosity_s:"Funnel vis. (s)",pv_cp:"PV (cP)",yp_lbf_100ft2:"YP (lbf/100ft²)",ph:"pH",chlorides_mg_l:"Chlorides (mg/L)",bit_number:"Bit no.",size_in:"Size (in)",manufacturer:"Make",bit_type:"Type",serial_number:"Serial",depth_in_ft:"Depth in (ft)",depth_out_ft:"Depth out (ft)",wob_klbf:"WOB (klbf)",rpm:"RPM",rop_ft_hr:"ROP (ft/h)",inclination_deg:"Inc. (°)",azimuth_deg:"Azi. (°)",component:"Component",length_ft:"Length (ft)",id_in:"ID (in)"};
+  const nm = f => NAME[f] || f;
+  const wellName = {D03:"16A(78)-32",D04:"56-32",D06:"56-32",D07:"78B-32"};
+  $("#rep").innerHTML = D.reports.map((r,i) => `<option value="${i}">${esc(r.date||"")} · well ${esc(wellName[r.doc]||r.well)} · ${esc(r.id)}</option>`).join("");
+  let cur = 0, page = 0, boxes = [], zoom = 1;
+  const setZoom = z => { const v = $("#viewer"), fx = v.scrollLeft / (v.scrollWidth || 1), fy = v.scrollTop / (v.scrollHeight || 1);
+    zoom = Math.min(3, Math.max(1, z)); drawPage(); v.scrollLeft = fx * v.scrollWidth; v.scrollTop = fy * v.scrollHeight; };
+  $("#zIn").addEventListener("click", () => setZoom(zoom * 1.25));
+  $("#zOut").addEventListener("click", () => setZoom(zoom / 1.25));
+  $("#zFit").addEventListener("click", () => setZoom(1));
+
+  const fieldHTML = (c, id) => {
+    const v = c.verdict, col = c.scored === false ? "var(--extra)" : COL[v];
+    let val;
+    if (v === "wrong") val = `<s>${esc(c.model)}</s> → ${esc(c.label)}`;
+    else if (v === "missed") val = `<em>not read · label</em> ${esc(c.label)}`;
+    else if (v === "extra") val = `${esc(c.model)} <em>· label empty</em>`;
+    else val = esc(c.model) || "<em>empty (correct)</em>";
+    return `<div class="f" data-id="${id}" style="--c:${col}"><span class="d"></span><span class="k">${esc(nm(c.field))}</span><span class="v">${val}</span></div>`;
+  };
+
+  function drawPage(){
+    const r = D.reports[cur], im = r.images[page], v = $("#viewer");
+    const sc = zoom * (v.clientWidth - 20) / im.w;
+    v.innerHTML = `<div class="pg" style="width:${im.w*sc}px;height:${im.h*sc}px"><img src="${esc(im.src)}" alt="Page ${im.page} of report ${esc(r.id)}">` +
+      boxes.map((c,i) => { if (!c.box || c.box[0] !== page) return "";
+        const [, x0,y0,x1,y1] = c.box, col = c.desc ? "var(--lead)" : (c.scored === false ? "var(--extra)" : COL[c.verdict]);
+        return `<span class="bx${c.desc?" desc":""}" data-id="${i}" style="--c:${col};left:${x0*sc}px;top:${y0*sc}px;width:${(x1-x0)*sc}px;height:${(y1-y0)*sc}px"></span>`; }).join("") + `</div>`;
+    $("#ptabs").innerHTML = r.images.length > 1 ? r.images.map((p,i) => `<button type="button" data-p="${i}" aria-pressed="${i===page}">p. ${p.page}</button>`).join("") : "";
+  }
+
+  function render(){
+    const r = D.reports[cur], onlyErr = $("#errs").checked;
+    boxes = [];
+    const add = c => { boxes.push(c); return boxes.length - 1; };
+    const show = c => !onlyErr || c.verdict !== "correct";
+    const all = [...r.header, ...r.tables.filter(t => t.scored).flatMap(t => t.rows.flatMap(row => row.cells))];
+    const n = {correct:0,wrong:0,missed:0,extra:0}; all.forEach(c => n[c.verdict]++);
+    let h = `<div class="sh"><b>${esc(r.id)}</b><p>${esc(r.date||"")} · well ${esc(r.well)} · ${esc(r.type||"")} · <b style="font-size:14px">${(n.correct/all.length*100).toFixed(1)}%</b> of ${all.length} fields correct</p>
+      <div class="bar">${Object.entries(n).filter(([,v]) => v).map(([k,v]) => `<i style="--c:${COL[k]};flex:${v}"></i>`).join("")}</div></div>`;
+    const hv = r.header.filter(show);
+    if (hv.length) h += `<div class="sec"><h3>Header</h3>${hv.map(c => fieldHTML(c, add(c))).join("")}</div>`;
+    r.tables.forEach(t => {
+      const rows = t.rows.filter(row => row.cells.some(show));
+      if (!rows.length) return;
+      h += `<div class="sec"><h3>${esc(t.name)} <small>${t.rows.length} row${t.rows.length>1?"s":""}${t.scored?"":" · not scored"}</small></h3>`;
+      rows.forEach(row => {
+        const did = row.desc_box ? add({box: row.desc_box, desc: true}) : null;
+        h += `<div class="row ${row.added ? "a" : row.removed ? "x" : ""}"><div class="rd">${esc(row.description)}</div>` +
+          row.cells.filter(show).map(c => { const cc = {...c, scored: t.scored}; return fieldHTML(cc, add(cc)); }).join("") + `</div>`;
+      });
+      h += `</div>`;
+    });
+    $("#sheet").innerHTML = h; $("#sheet").scrollTop = 0;
+    drawPage();
+  }
+
+  function focus(id, scroll){
+    document.querySelectorAll(".f.on,.bx.on").forEach(e => e.classList.remove("on"));
+    if (id !== null && scroll === "page" && boxes[id]?.box && boxes[id].box[0] !== page) { page = boxes[id].box[0]; drawPage(); }
+    document.querySelectorAll(".bx").forEach(e => e.classList.toggle("dim", id !== null && e.dataset.id !== String(id)));
+    if (id === null) return;
+    const b = document.querySelector(`.bx[data-id="${id}"]`), f = document.querySelector(`.f[data-id="${id}"]`);
+    b?.classList.add("on"); f?.classList.add("on");
+    if (scroll === "sheet" && f) { const sh = $("#sheet"); sh.scrollTo({top: f.offsetTop - sh.clientHeight / 2, behavior: "smooth"}); }
+    if (scroll === "page" && b) { const v = $("#viewer"), pg = b.parentElement;
+      v.scrollTo({top: pg.offsetTop + b.offsetTop - v.clientHeight / 2, left: pg.offsetLeft + b.offsetLeft - v.clientWidth / 2, behavior: "smooth"}); }
+  }
+
+  $("#sheet").addEventListener("mouseover", e => { const f = e.target.closest(".f"); if (f && boxes[f.dataset.id]?.box?.[0] === page) focus(f.dataset.id); });
+  $("#sheet").addEventListener("mouseleave", () => focus(null));
+  $("#sheet").addEventListener("click", e => { const f = e.target.closest(".f"); if (f) focus(f.dataset.id, "page"); });
+  $("#viewer").addEventListener("click", e => { const b = e.target.closest(".bx"); focus(b ? b.dataset.id : null, "sheet"); });
+  $("#ptabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { page = +b.dataset.p; drawPage(); } });
+  $("#rep").addEventListener("change", e => { cur = +e.target.value; page = 0; render(); });
+  $("#errs").addEventListener("change", render);
+  const ro = new ResizeObserver(() => drawPage()); ro.observe($("#viewer"));
+  cur = Math.max(0, D.reports.findIndex(r => r.id === "D07_r020"));
+  $("#rep").value = cur;
+  render();
+}
+}
+</script>
